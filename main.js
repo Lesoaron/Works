@@ -87,6 +87,8 @@
     img.alt = '';
     img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
     img.onerror = () => { img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+    // YouTube's grey "missing" image still loads (120px wide), so onerror may not fire
+    img.onload = () => { if (img.naturalWidth <= 120 && img.src.includes('maxresdefault')) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
 
     const play = document.createElement('div');
     play.className = 'play-circle';
